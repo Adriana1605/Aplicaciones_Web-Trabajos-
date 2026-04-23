@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameZone - Tu Portal de Videojuegos</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <!-- Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ── Regla 1: Fondo y fuente global ── */
+    body {
+      background-color: #0d0f1a;
+      font-family: 'Segoe UI', sans-serif;
+      color: #e0e0e0;
+    }
+
+    /* ── Regla 2: Navbar con estilo gaming ── */
+    .navbar-gaming {
+      background: linear-gradient(90deg, #0d0f1a 0%, #1a1040 100%);
+      border-bottom: 2px solid #7c3aed;
+    }
+    .navbar-gaming .nav-link {
+      color: #c4b5fd !important;
+      transition: color 0.2s;
+    }
+    .navbar-gaming .nav-link:hover {
+      color: #a855f7 !important;
+    }
+    .navbar-brand {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #a855f7 !important;
+      letter-spacing: 2px;
+    }
+
+    /* ── Regla 3: Cards con borde neón izquierdo y hover ── */
+    .card-game {
+      background-color: #161827;
+      border: 0.5px solid #2e1f5e;
+      border-left: 5px solid #7c3aed;
+      border-radius: 10px;
+      transition: transform 0.25s, box-shadow 0.25s;
+      color: #e0e0e0;
+    }
+    .card-game:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 18px #7c3aed55;
+    }
+    .card-game .card-title {
+      color: #c4b5fd;
+      font-weight: 600;
+    }
+
+    /* ── Hero section ── */
+    .hero-section {
+      background: linear-gradient(135deg, #0d0f1a 0%, #1a0533 50%, #0d0f1a 100%);
+      padding: 5rem 0 4rem;
+      border-bottom: 2px solid #7c3aed;
+    }
+    .hero-section h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: #a855f7;
+      text-shadow: 0 0 30px #7c3aed88;
+    }
+    .hero-section p {
+      color: #b0b0cc;
+      font-size: 1.15rem;
+    }
+
+    /* ── Secciones ── */
+    section {
+      padding: 4rem 0;
+    }
+    .section-title {
+      color: #a855f7;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 2rem;
+      border-left: 5px solid #7c3aed;
+      padding-left: 1rem;
+    }
+
+    /* ── Carrusel ── */
+    .carousel-item img {
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    /* ── Galería ── */
+    .gallery-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid #2e1f5e;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .gallery-img:hover {
+      transform: scale(1.04);
+      border-color: #a855f7;
+    }
+
+    /* ── Accordion ── */
+    .accordion-gaming .accordion-button {
+      background-color: #161827;
+      color: #c4b5fd;
+      font-weight: 600;
+    }
+    .accordion-gaming .accordion-button:not(.collapsed) {
+      background-color: #1a1040;
+      color: #a855f7;
+      box-shadow: none;
+    }
+    .accordion-gaming .accordion-body {
+      background-color: #0d0f1a;
+      color: #b0b0cc;
+      border-top: 1px solid #2e1f5e;
+    }
+    .accordion-gaming .accordion-item {
+      border: 0.5px solid #2e1f5e;
+      margin-bottom: 6px;
+      border-radius: 8px !important;
+      overflow: hidden;
+    }
+
+    /* ── Badges ── */
+    .badge-genre {
+      background-color: #4c1d95;
+      color: #e9d5ff;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    /* ── Modal ── */
+    .modal-gaming .modal-content {
+      background-color: #161827;
+      border: 1px solid #7c3aed;
+      color: #e0e0e0;
+    }
+    .modal-gaming .modal-header {
+      border-bottom: 1px solid #2e1f5e;
+    }
+    .modal-gaming .modal-title {
+      color: #a855f7;
+      font-weight: 700;
+    }
+    .modal-gaming .modal-footer {
+      border-top: 1px solid #2e1f5e;
+    }
+    .btn-close-white {
+      filter: invert(1);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background-color: #07080f;
+      border-top: 2px solid #7c3aed;
+      color: #6b6b8a;
+      padding: 2rem 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════ -->
+  <nav class="navbar navbar-expand-lg navbar-gaming sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="bi bi-controller me-2"></i>GameZone
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navMain"
+        aria-controls="navMain"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="#novedades">
+              <i class="bi bi-stars me-1"></i>Novedades
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#generos">
+              <i class="bi bi-grid-3x3-gap me-1"></i>Géneros
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#galeria">
+              <i class="bi bi-images me-1"></i>Galería
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#faq">
+              <i class="bi bi-question-circle me-1"></i>FAQ
+            </a>
+          </li>
+          <li class="nav-item ms-lg-3">
+            <button
+              class="btn btn-sm btn-outline-light"
+              data-bs-toggle="modal"
+              data-bs-target="#modalSuscripcion"
+            >
+              <i class="bi bi-bell me-1"></i>Suscribirme
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       HERO
+  ══════════════════════════════════════ -->
+  <header class="hero-section text-center">
+    <div class="container">
+      <h1><i class="bi bi-joystick me-3"></i>GameZone</h1>
+      <p class="mt-3 mb-4">
+        Tu portal definitivo de videojuegos — reseñas, noticias y comunidad.<br />
+        Descubre los mejores títulos de 2026 y únete a la partida.
+      </p>
+      <a href="#novedades" class="btn btn-lg btn-purple me-2"
+        style="background:#7c3aed;border:none;color:#fff;padding:.75rem 2rem;border-radius:8px;">
+        <i class="bi bi-play-circle me-2"></i>Ver Novedades
+      </a>
+      <button
+        class="btn btn-lg btn-outline-light"
+        data-bs-toggle="modal"
+        data-bs-target="#modalSuscripcion"
+        style="border-radius:8px;padding:.75rem 2rem;"
+      >
+        <i class="bi bi-envelope me-2"></i>Suscribirme
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       CARRUSEL
+  ══════════════════════════════════════ -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Títulos en Tendencia</h2>
+      <div id="carruselGames" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carruselGames" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#carruselGames" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#carruselGames" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner rounded-3 overflow-hidden">
+          <!-- Slide 1 -->
+          <div class="carousel-item active">
+            <img
+              src="https://picsum.photos/seed/game1/1200/420"
+              class="d-block w-100"
+              alt="RPG Épico"
+            />
+            <div class="carousel-caption d-none d-md-block" style="background:rgba(13,15,26,.7);border-radius:8px;padding:1rem;">
+              <h5 style="color:#c4b5fd;">Shadow Realms: Reborn</h5>
+              <p>RPG de mundo abierto — más de 100 horas de aventura.</p>
+            </div>
+          </div>
+          <!-- Slide 2 -->
+          <div class="carousel-item">
+            <img
+              src="https://picsum.photos/seed/game2/1200/420"
+              class="d-block w-100"
+              alt="Shooter"
+            />
+            <div class="carousel-caption d-none d-md-block" style="background:rgba(13,15,26,.7);border-radius:8px;padding:1rem;">
+              <h5 style="color:#c4b5fd;">Neon Strike 5</h5>
+              <p>El shooter táctico más esperado del año regresa con fuerza.</p>
+            </div>
+          </div>
+          <!-- Slide 3 -->
+          <div class="carousel-item">
+            <img
+              src="https://picsum.photos/seed/game3/1200/420"
+              class="d-block w-100"
+              alt="Aventura"
+            />
+            <div class="carousel-caption d-none d-md-block" style="background:rgba(13,15,26,.7);border-radius:8px;padding:1rem;">
+              <h5 style="color:#c4b5fd;">Pixel Odyssey</h5>
+              <p>Plataformas indie con arte pixel y banda sonora épica.</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carruselGames" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carruselGames" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       COMPONENTE 1 — CARDS (Novedades)
+  ══════════════════════════════════════ -->
+  <section id="novedades" style="background-color:#0a0b14;">
+    <div class="container">
+      <h2 class="section-title">Novedades 2026</h2>
+      <div class="row g-4">
+
+        <!-- Card 1 -->
+        <div class="col-md-4">
+          <div class="card card-game h-100">
+            <img src="https://picsum.photos/seed/rpg2026/400/200" class="card-img-top" style="border-radius:8px 8px 0 0;height:180px;object-fit:cover;" alt="RPG">
+            <div class="card-body">
+              <span class="badge badge-genre mb-2">RPG</span>
+              <span class="badge" style="background:#1e3a5f;color:#93c5fd;font-size:.75rem;padding:4px 10px;border-radius:20px;">★ 9.5</span>
+              <h5 class="card-title mt-2">Eldoria Chronicles</h5>
+              <p class="card-text" style="color:#9090b0;font-size:.9rem;">
+                Un mundo fantasía con IA dinámica: los NPCs recuerdan tus decisiones para siempre.
+              </p>
+            </div>
+            <div class="card-footer" style="background:transparent;border-top:1px solid #2e1f5e;">
+              <button class="btn btn-sm" style="background:#7c3aed;color:#fff;border:none;border-radius:6px;">
+                <i class="bi bi-info-circle me-1"></i>Ver reseña
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-md-4">
+          <div class="card card-game h-100">
+            <img src="https://picsum.photos/seed/shooter2026/400/200" class="card-img-top" style="border-radius:8px 8px 0 0;height:180px;object-fit:cover;" alt="Shooter">
+            <div class="card-body">
+              <span class="badge badge-genre mb-2">Shooter</span>
+              <span class="badge" style="background:#1e3a5f;color:#93c5fd;font-size:.75rem;padding:4px 10px;border-radius:20px;">★ 8.8</span>
+              <h5 class="card-title mt-2">Neon Strike 5</h5>
+              <p class="card-text" style="color:#9090b0;font-size:.9rem;">
+                Multijugador 5v5 con mecánicas de habilidades únicas por personaje. Temporada 1 ya disponible.
+              </p>
+            </div>
+            <div class="card-footer" style="background:transparent;border-top:1px solid #2e1f5e;">
+              <button class="btn btn-sm" style="background:#7c3aed;color:#fff;border:none;border-radius:6px;">
+                <i class="bi bi-info-circle me-1"></i>Ver reseña
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-md-4">
+          <div class="card card-game h-100">
+            <img src="https://picsum.photos/seed/indie2026/400/200" class="card-img-top" style="border-radius:8px 8px 0 0;height:180px;object-fit:cover;" alt="Indie">
+            <div class="card-body">
+              <span class="badge badge-genre mb-2">Indie</span>
+              <span class="badge" style="background:#1e3a5f;color:#93c5fd;font-size:.75rem;padding:4px 10px;border-radius:20px;">★ 9.1</span>
+              <h5 class="card-title mt-2">Pixel Odyssey</h5>
+              <p class="card-text" style="color:#9090b0;font-size:.9rem;">
+                Plataformas con pixel-art artesanal, 40 niveles y banda sonora orquestal indie.
+              </p>
+            </div>
+            <div class="card-footer" style="background:transparent;border-top:1px solid #2e1f5e;">
+              <button class="btn btn-sm" style="background:#7c3aed;color:#fff;border:none;border-radius:6px;">
+                <i class="bi bi-info-circle me-1"></i>Ver reseña
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       GALERÍA TEMÁTICA
+  ══════════════════════════════════════ -->
+  <section id="galeria">
+    <div class="container">
+      <h2 class="section-title">Galería Gaming</h2>
+      <div class="row g-3">
+        <div class="col-6 col-md-4 col-lg-2">
+          <img src="https://picsum.photos/seed/g1gaming/300/200" class="gallery-img" alt="Screenshot 1">
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <img src="https://picsum.photos/seed/g2gaming/300/200" class="gallery-img" alt="Screenshot 2">
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <img src="https://picsum.photos/seed/g3gaming/300/200" class="gallery-img" alt="Screenshot 3">
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <img src="https://picsum.photos/seed/g4gaming/300/200" class="gallery-img" alt="Screenshot 4">
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <img src="https://picsum.photos/seed/g5gaming/300/200" class="gallery-img" alt="Screenshot 5">
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <img src="https://picsum.photos/seed/g6gaming/300/200" class="gallery-img" alt="Screenshot 6">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       COMPONENTE 2 — ACCORDION (FAQ)
+  ══════════════════════════════════════ -->
+  <section id="faq" style="background-color:#0a0b14;">
+    <div class="container">
+      <h2 class="section-title">Preguntas Frecuentes</h2>
+      <div class="accordion accordion-gaming" id="faqAccordion">
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+              <i class="bi bi-patch-question me-2"></i>¿Cómo funciona el sistema de reseñas?
+            </button>
+          </h2>
+          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Nuestro equipo de <strong style="color:#c4b5fd;">jugadores expertos</strong> analiza cada título durante al menos 20 horas antes de publicar una reseña. Evaluamos jugabilidad, gráficos, historia y valor replay. Las puntuaciones van del 1 al 10.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+              <i class="bi bi-controller me-2"></i>¿Cubren juegos de todas las plataformas?
+            </button>
+          </h2>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Sí — cubrimos <strong style="color:#c4b5fd;">PC, PlayStation 5, Xbox Series X/S, Nintendo Switch</strong> y juegos móviles de alto nivel. También tenemos sección especial para juegos indie.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+              <i class="bi bi-bell me-2"></i>¿Cómo me suscribo a las alertas de lanzamientos?
+            </button>
+          </h2>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Haz clic en el botón <strong style="color:#c4b5fd;">"Suscribirme"</strong> en el menú o en el hero de la página, ingresa tu correo y recibirás notificaciones de los lanzamientos que elijas. Sin spam, solo gaming.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+              <i class="bi bi-trophy me-2"></i>¿Qué es el ranking GameZone Top 10?
+            </button>
+          </h2>
+          <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Cada mes actualizamos el <strong style="color:#c4b5fd;">Top 10 GameZone</strong>, una lista de los mejores juegos del mes basada en nuestras reseñas, votos de la comunidad y métricas de ventas globales.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       COMPONENTE 3 — MODAL (Suscripción)
+       (El botón está en Navbar y Hero)
+  ══════════════════════════════════════ -->
+  <div
+    class="modal fade modal-gaming"
+    id="modalSuscripcion"
+    tabindex="-1"
+    aria-labelledby="modalSuscripcionLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalSuscripcionLabel">
+            <i class="bi bi-bell-fill me-2"></i>Suscríbete a GameZone
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p style="color:#9090b0;">Recibe alertas de lanzamientos, reseñas exclusivas y las mejores ofertas de la semana.</p>
+          <div class="mb-3">
+            <label for="inputNombre" class="form-label" style="color:#c4b5fd;">Tu nombre</label>
+            <input type="text" class="form-control" id="inputNombre" placeholder="Ej. Alex Gamer"
+              style="background:#0d0f1a;border:1px solid #2e1f5e;color:#e0e0e0;" />
+          </div>
+          <div class="mb-3">
+            <label for="inputEmail" class="form-label" style="color:#c4b5fd;">Correo electrónico</label>
+            <input type="email" class="form-control" id="inputEmail" placeholder="gamer@ejemplo.com"
+              style="background:#0d0f1a;border:1px solid #2e1f5e;color:#e0e0e0;" />
+          </div>
+          <div class="mb-2">
+            <label class="form-label" style="color:#c4b5fd;">Plataformas de tu interés</label>
+            <div class="d-flex flex-wrap gap-2">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="chkPC" />
+                <label class="form-check-label" for="chkPC" style="color:#9090b0;">PC</label>
+              </div>
+              <div class="form-check ms-3">
+                <input class="form-check-input" type="checkbox" id="chkPS5" />
+                <label class="form-check-label" for="chkPS5" style="color:#9090b0;">PlayStation 5</label>
+              </div>
+              <div class="form-check ms-3">
+                <input class="form-check-input" type="checkbox" id="chkXbox" />
+                <label class="form-check-label" for="chkXbox" style="color:#9090b0;">Xbox</label>
+              </div>
+              <div class="form-check ms-3">
+                <input class="form-check-input" type="checkbox" id="chkSwitch" />
+                <label class="form-check-label" for="chkSwitch" style="color:#9090b0;">Switch</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button
+            type="button"
+            class="btn"
+            style="background:#7c3aed;color:#fff;border:none;"
+            data-bs-dismiss="modal"
+            onclick="alert('¡Bienvenido a GameZone! Revisa tu correo.')"
+          >
+            <i class="bi bi-rocket-takeoff me-1"></i>Suscribirme ahora
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <p class="mb-1" style="color:#7c3aed;font-size:1.2rem;font-weight:700;">
+        <i class="bi bi-controller me-2"></i>GameZone
+      </p>
+      <p class="mb-0" style="font-size:.85rem;">
+        &copy; 2026 GameZone — Tu portal definitivo de videojuegos.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
